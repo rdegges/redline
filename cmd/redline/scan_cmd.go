@@ -77,7 +77,7 @@ func buildScanOptions(cfg *config.File) (app.ScanOptions, error) {
 	if model == "" {
 		switch sflags.LLMProvider {
 		case "anthropic":
-			model = "claude-sonnet-4-6"
+			model = "claude-sonnet-5-5"
 		default:
 			model = defaultOllamaModel
 		}
