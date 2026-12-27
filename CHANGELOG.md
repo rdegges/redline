@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Default Anthropic judge model is now `claude-sonnet-5-5` (was `claude-sonnet-4-6`). The Anthropic request no longer sends `temperature` (rejected by current Claude models) and raises `max_tokens` to 16000 because adaptive thinking shares that budget. Pass `--model claude-sonnet-4-6` to keep using the previous model.
+
 ## [0.1.0-alpha] — 2026-05-14
 
 Initial public alpha release. Built from scratch under the working name `geo-prune` (May 2026); renamed to `redline` shortly before the public release.

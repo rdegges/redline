@@ -47,11 +47,10 @@ type contentBlock struct {
 }
 
 type messagesRequest struct {
-	Model       string         `json:"model"`
-	MaxTokens   int            `json:"max_tokens"`
-	Temperature float64        `json:"temperature"`
-	System      []contentBlock `json:"system"`
-	Messages    []message      `json:"messages"`
+	Model     string         `json:"model"`
+	MaxTokens int            `json:"max_tokens"`
+	System    []contentBlock `json:"system"`
+	Messages  []message      `json:"messages"`
 }
 
 type messagesResponse struct {
@@ -119,9 +118,10 @@ func buildMessagesRequest(jr llm.JudgeRequest) messagesRequest {
 	return messagesRequest{
 		Model: jr.Model,
 		// The v1 judge schema (findings + edit_plan + 50-2500 char
-		// rationale) easily exceeds 1024 tokens; bump to 4096.
-		MaxTokens:   4096,
-		Temperature: 0.0,
+		// rationale) is large, and adaptive thinking draws from the same
+		// max_tokens budget. Sampling parameters (temperature, top_p,
+		// top_k) are rejected by current Claude models, so none are sent.
+		MaxTokens: 16000,
 		System: []contentBlock{
 			{Type: "text", Text: sys, CacheControl: map[string]any{"type": "ephemeral"}},
 			{Type: "text", Text: canon, CacheControl: map[string]any{"type": "ephemeral"}},
